@@ -1,0 +1,4 @@
+venv/
+logs/
+ANIME-RECOMMENDER-USING-GRAFANA.egg-info/
+.env
