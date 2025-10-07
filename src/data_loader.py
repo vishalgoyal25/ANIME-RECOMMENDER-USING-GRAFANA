@@ -1,0 +1,23 @@
+import pandas as pd
+
+class AnimeDataLoader:
+    def __init__(self, original_csv:str, processed_csv:str):
+        self.original_csv= original_csv
+        self.processed_csv =processed_csv
+
+    def LoadAndProcess(self):
+        df = pd.read_csv(self.original_csv, encoding='utf-8', 
+                         error_bad_lines = False).dropna()
+        required_cols = {'Name','Genres','Sypnopsis'}
+
+        # Inspection Check
+        missing_col = required_cols - set(df.columns)
+        if missing_col:
+            raise ValueError("Missing Columns in CSV File")
+        
+        df['Combined_Info']= (
+            "Title:"+df['Name']+"Genres:"+df['Genres']+"Overview:"+df['Sypnopsis'] 
+        )
+        df[['Combined_Info']].to_csv(self.processed_csv, index= False, encoding='utf-8')
+
+        return self.processed_csv
